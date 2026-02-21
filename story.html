@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Anu ❤️</title>
+
+<style>
+
+/* Romantic pink gradient background */
+
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #ff9a9e, #fad0c4);
+  overflow-x:hidden;
+  color:white;
+}
+
+/* Section layout */
+
+.section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:30px;
+}
+
+/* Fade-in animation */
+
+.memory{
+  opacity:0;
+  transform: translateY(40px) scale(0.95);
+  transition: all 1s ease;
+}
+
+.memory.show{
+  opacity:1;
+  transform: translateY(0) scale(1);
+}
+
+/* Text */
+
+h1{
+  font-size:42px;
+  text-shadow:0 0 15px rgba(255,255,255,0.8);
+}
+
+h2{
+  font-size:30px;
+}
+
+p{
+  font-size:18px;
+  max-width:320px;
+}
+
+/* Images */
+
+img{
+  width:85%;
+  max-width:300px;
+  border-radius:20px;
+  margin-top:15px;
+  box-shadow:0 0 25px rgba(255,255,255,0.6);
+  transition: all 1s ease;
+}
+
+img.show{
+  transform: scale(1.05);
+}
+
+/* Video styling */
+
+video{
+  width:85%;
+  max-width:320px;
+  border-radius:20px;
+  margin-top:15px;
+  box-shadow:0 0 30px rgba(255,255,255,0.8);
+}
+
+/* Floating hearts */
+
+.heart{
+  position:fixed;
+  top:-10px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform: translateY(110vh);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- Floating Hearts -->
+
+<script>
+
+function createHeart(){
+
+  const heart=document.createElement("div");
+
+  heart.className="heart";
+  heart.innerHTML="❤️";
+
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*25)+"px";
+  heart.style.animationDuration=(4+Math.random()*5)+"s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),8000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+
+
+<!-- Landing -->
+
+<div class="section">
+
+<h1 class="memory">Happy Birthday Anu ❤️</h1>
+
+<p class="memory">
+Scroll down to relive your memories
+</p>
+
+</div>
+
+
+
+<!-- Childhood -->
+
+<div class="section">
+
+<h2 class="memory">👶 Childhood</h2>
+
+<p class="memory">
+This is where your beautiful story began.
+</p>
+
+<img src="photo1.jpg" class="memory">
+
+</div>
+
+
+
+<!-- School -->
+
+<div class="section">
+
+<h2 class="memory">🏫 School Memories</h2>
+
+<p class="memory">
+You grew into someone truly special.
+</p>
+
+<img src="photo2.jpg" class="memory">
+
+</div>
+
+
+
+<!-- Your memories -->
+
+<div class="section">
+
+<h2 class="memory">😂 Our Moments</h2>
+
+<p class="memory">
+Every moment with you became part of my favourite memories.
+</p>
+
+<img src="photo3.jpg" class="memory">
+
+</div>
+
+
+
+<!-- Emotional message -->
+
+<div class="section">
+
+<h2 class="memory">💬 Message</h2>
+
+<p class="memory">
+You changed my life in ways I never expected.<br><br>
+I'm really lucky to have you.<br><br>
+You mean more to me than words can explain.
+</p>
+
+</div>
+
+
+
+<!-- Birthday video edit section -->
+
+<div class="section">
+
+<h2 class="memory">🎂 Happy Birthday Anu</h2>
+
+<p class="memory">
+This is for you.<br><br>
+Every frame, every moment… just you ❤️
+</p>
+
+<video class="memory" autoplay muted loop playsinline controls>
+  <source src="anu-edit.mp4" type="video/mp4">
+</video>
+
+</div>
+
+
+
+<!-- Final love section -->
+
+<div class="section">
+
+<h1 class="memory">I love you ❤️</h1>
+
+<p class="memory">
+Forever yours.<br><br>
+— Piyush
+</p>
+
+</div>
+
+
+
+<!-- Fade-in script -->
+
+<script>
+
+const memories = document.querySelectorAll(".memory");
+
+function revealMemories(){
+
+  memories.forEach(memory=>{
+
+    const top = memory.getBoundingClientRect().top;
+
+    if(top < window.innerHeight - 50){
+
+      memory.classList.add("show");
+
+    }
+
+  });
+
+}
+
+window.addEventListener("scroll", revealMemories);
+
+revealMemories();
+
+</script>
+
+
+</body>
+</html>
